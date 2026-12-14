@@ -1,23 +1,33 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Malcolm Wu</title>
   <meta name="description" content="Malcolm Wu, Computer Science at the University of Toronto.">
+  <script>
+    // Default to dark; use the visitor's saved choice if there is one.
+    try {
+      var saved = localStorage.getItem("theme");
+      if (saved === "light" || saved === "dark") {
+        document.documentElement.setAttribute("data-theme", saved);
+      }
+    } catch (e) {}
+  </script>
   <style>
     :root {
-      color-scheme: light dark;
+      --bg: #121212;
+      --text: #eaeaea;
+      --muted: #9a9a9a;
+      --border: #3a3a3a;
+      color-scheme: dark;
+    }
+    :root[data-theme="light"] {
       --bg: #ffffff;
       --text: #1a1a1a;
       --muted: #666666;
-    }
-    @media (prefers-color-scheme: dark) {
-      :root {
-        --bg: #121212;
-        --text: #eaeaea;
-        --muted: #9a9a9a;
-      }
+      --border: #cccccc;
+      color-scheme: light;
     }
     body {
       margin: 0;
@@ -36,15 +46,43 @@
     p { margin: .25rem 0; }
     .muted { color: var(--muted); }
     .logo { height: 48px; margin-bottom: 1.5rem; display: block; }
+    #theme-toggle {
+      position: fixed;
+      top: 1rem;
+      right: 1rem;
+      background: none;
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: .35rem .75rem;
+      font: inherit;
+      font-size: .9rem;
+      cursor: pointer;
+    }
   </style>
 </head>
 <body>
+  <button id="theme-toggle" type="button" aria-label="Toggle light and dark mode">Light mode</button>
   <main>
-    <!-- Add your logo file to the repo as uoft-logo.png (or change the name here). -->
+    <!-- Logo: save the file as uoft-logo.png (or .svg and change the name here). -->
     <img class="logo" src="uoft-logo.png" alt="University of Toronto" onerror="this.style.display='none'">
     <h1>Malcolm Wu</h1>
     <p>CS @ UofT</p>
     <p class="muted">Work in progress</p>
   </main>
+  <script>
+    var root = document.documentElement;
+    var btn = document.getElementById("theme-toggle");
+    function label() {
+      btn.textContent = root.getAttribute("data-theme") === "dark" ? "Light mode" : "Dark mode";
+    }
+    btn.addEventListener("click", function () {
+      var next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      root.setAttribute("data-theme", next);
+      try { localStorage.setItem("theme", next); } catch (e) {}
+      label();
+    });
+    label();
+  </script>
 </body>
 </html>

@@ -3,42 +3,48 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>wu-malcolm</title>
-  <meta name="description" content="Personal website, work in progress.">
+  <title>Malcolm Wu</title>
+  <meta name="description" content="Malcolm Wu, Computer Science at the University of Toronto.">
   <style>
-    :root { color-scheme: light dark; }
-    * { box-sizing: border-box; }
+    :root {
+      color-scheme: light dark;
+      --bg: #ffffff;
+      --text: #1a1a1a;
+      --muted: #666666;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #121212;
+        --text: #eaeaea;
+        --muted: #9a9a9a;
+      }
+    }
     body {
       margin: 0;
       min-height: 100vh;
-      display: grid;
-      place-items: center;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--bg);
+      color: var(--text);
       font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-      background: #0f172a;
-      color: #e2e8f0;
-      text-align: center;
+      line-height: 1.5;
       padding: 2rem;
     }
-    h1 { font-size: clamp(2rem, 6vw, 3.5rem); margin: 0 0 .5rem; }
-    p { font-size: 1.15rem; margin: .25rem 0; color: #94a3b8; }
-    .badge {
-      display: inline-block;
-      margin-top: 1.25rem;
-      padding: .4rem 1rem;
-      border: 1px solid #14b8a6;
-      border-radius: 999px;
-      color: #14b8a6;
-      font-size: .95rem;
-    }
-    a { color: #14b8a6; }
+    main { max-width: 32rem; }
+    h1 { font-size: 2rem; margin: 0 0 .25rem; font-weight: 600; }
+    p { margin: .25rem 0; }
+    .muted { color: var(--muted); }
+    .logo { height: 48px; margin-bottom: 1.5rem; display: block; }
   </style>
 </head>
 <body>
   <main>
-    <h1>wu-malcolm</h1>
-    <p>My personal website is under construction.</p>
-    <span class="badge">🚧 Work in progress</span>
-    <p style="margin-top:1.5rem"><a href="https://github.com/wu-malcolm">GitHub</a></p>
+    <!-- Add your logo file to the repo as uoft-logo.png (or change the name here). -->
+    <img class="logo" src="uoft-logo.png" alt="University of Toronto" onerror="this.style.display='none'">
+    <h1>Malcolm Wu</h1>
+    <p>CS @ UofT</p>
+    <p class="muted">Work in progress</p>
   </main>
 </body>
 </html>
